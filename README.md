@@ -1,7 +1,4 @@
-# Will You Be Mine? 💌
-
-A tiny 3-screen love proposal website — built with plain **HTML, Tailwind CSS (CDN) and vanilla JS only**. No build step, no dependencies to install. Ready to deploy straight to **GitHub Pages**.
-
+HI
 ## How it works
 
 1. **Screen 1 — Hi.** The visitor types their name and presses **Say hi**.
