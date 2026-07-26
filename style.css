@@ -1,0 +1,152 @@
+/* ==========================================================
+   Rose · Butter · Lavender — Love Proposal
+   Custom styles layered on top of Tailwind utilities.
+   ========================================================== */
+
+html, body {
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* Small caps-style eyebrow label used above headings */
+.eyebrow {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #B79CE0;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.85rem 2.1rem;
+  border-radius: 999px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+  background: linear-gradient(135deg, #F4A9BB 0%, #E36B8A 100%);
+  box-shadow: 0 10px 25px -8px rgba(227, 107, 138, 0.55);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 30px -8px rgba(227, 107, 138, 0.65);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn-primary:focus-visible {
+  outline: 3px solid #B79CE0;
+  outline-offset: 3px;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.1rem;
+  border-radius: 999px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #9A78CC;
+  background: #F8F5FD;
+  border: 2px solid #D8C8F0;
+  cursor: pointer;
+  transition: left 0.22s ease, top 0.22s ease, transform 0.15s ease;
+  touch-action: none;
+}
+.btn-ghost:focus-visible {
+  outline: 3px solid #E36B8A;
+  outline-offset: 3px;
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  animation: screen-in 0.6s ease both;
+}
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Waving hand ---------- */
+#wave {
+  display: inline-block;
+  animation: wave 2.2s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* ---------- Final heart pop ---------- */
+.animate-pop {
+  animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes pop {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- Ambient petal field ---------- */
+.petal {
+  position: absolute;
+  top: -8vh;
+  border-radius: 50% 0 50% 50%;
+  opacity: 0.75;
+  animation-name: drift-down;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.petal--rose     { background: #F4A9BB; }
+.petal--butter   { background: #F7DD86; }
+.petal--lavender { background: #C1A8E6; }
+
+@keyframes drift-down {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(var(--drift-x, 40px), 120vh) rotate(340deg);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  #wave,
+  .animate-pop,
+  .petal {
+    animation: none !important;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Small screens: keep the dodge arena tall enough to actually dodge */
+@media (max-width: 420px) {
+  #dodge-arena {
+    height: 11rem;
+  }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be Mine? 💌</title>
+<meta name="description" content="A little proposal, just for you." />
+
+<!-- Tailwind CSS (CDN, static-site friendly) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts: Playfair Display (display/serif) + Quicksand (body/rounded) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          rose: {
+            50:  '#FFF5F7',
+            100: '#FDE6EC',
+            200: '#F9C9D6',
+            300: '#F4A9BB',
+            400: '#EC839C',
+            500: '#E36B8A',
+            600: '#CB4E70',
+          },
+          butter: {
+            50:  '#FFFDF3',
+            100: '#FCF3D4',
+            200: '#FBEAAF',
+            300: '#F7DD86',
+          },
+          lavender: {
+            50:  '#F8F5FD',
+            100: '#EDE3FA',
+            200: '#D8C8F0',
+            300: '#C1A8E6',
+            400: '#B79CE0',
+            500: '#9A78CC',
+          },
+          ink: '#4A3B52',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['Quicksand', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+</head>
+
+<body class="font-body text-ink min-h-screen overflow-x-hidden relative bg-gradient-to-br from-butter-50 via-rose-50 to-lavender-100">
+
+  <!-- Ambient drifting petals / hearts, behind everything -->
+  <div id="petal-field" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
+  <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-10">
+
+    <!-- ============ SCREEN 1 : WELCOME ============ -->
+    <section id="screen-name" class="screen w-full max-w-md">
+      <div class="bg-white/60 backdrop-blur-md border border-white/70 shadow-[0_20px_60px_-15px_rgba(180,140,190,0.35)] rounded-[2rem] px-8 py-10 sm:px-10 sm:py-12 text-center">
+
+        <p class="eyebrow">a little something, made just for you</p>
+
+        <h1 class="font-display text-4xl sm:text-5xl italic text-rose-500 mt-3 mb-2">
+          Hi Lesley<span id="wave">👋</span>
+        </h1>
+
+        <button
+          id="say-hi-btn"
+          type="button" class="btn-primary mt-6"
+        >
+          Say hi <span aria-hidden="true">🌸</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 2 : PROPOSAL ============ -->
+    <section id="screen-proposal" class="screen w-full max-w-lg hidden">
+      <div id="proposal-card" class="bg-white/60 backdrop-blur-md border border-white/70 shadow-[0_20px_60px_-15px_rgba(180,140,190,0.35)] rounded-[2rem] px-8 py-10 sm:px-12 sm:py-14 text-center relative">
+
+        <p class="eyebrow">for <span id="name-slot">you</span>, with a nervous heartbeat</p>
+
+        <h2 class="font-display text-3xl sm:text-4xl leading-snug text-ink mt-4 mb-8">
+          Every day with you feels like the best chapter of my life.
+          <span class="block mt-3 italic text-rose-500">Will you be mine, forever?</span>
+        </h2>
+
+        <!-- Dodge arena -->
+        <div id="dodge-arena" class="relative h-40 sm:h-32 flex items-center justify-center gap-6">
+          <button id="yes-btn" type="button" class="btn-primary relative z-10">
+            Yes <span aria-hidden="true">💍</span>
+          </button>
+          <button id="no-btn" type="button" class="btn-ghost absolute z-10">
+            No
+          </button>
+        </div>
+
+        <p class="text-xs text-ink/40 mt-6 italic">psst — the "no" button is a little shy</p>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 3 : FINAL ============ -->
+    <section id="screen-final" class="screen w-full max-w-lg hidden">
+      <div class="text-center px-6">
+        <div class="text-6xl sm:text-7xl mb-4 animate-pop" aria-hidden="true">💗</div>
+        <h2 class="font-display text-4xl sm:text-6xl italic text-rose-500 mb-4 leading-tight">
+          I Love You,<br class="sm:hidden" /> my Princess
+        </h2>
+        <p id="final-name" class="font-display text-xl sm:text-2xl text-lavender-500 mb-1"></p>
+        <p class="text-ink/60">Thank you for saying yes to forever. 🌷</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
