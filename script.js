@@ -22,7 +22,7 @@
 
   const finalName = document.getElementById('final-name');
 
-  const userName = 'Lesley';
+  const userName = 'Yanomahh';
   let noDodgeCount = 0;
   let lastDodgeTime = 0;
   const NO_BUTTON_SENSITIVITY = 115;
